@@ -25,8 +25,8 @@ function printTasksFronJson() {
     }
 
     console.log("Your to-do list: ");
-    for (let i = 0; i < list.length; i++) {
-        console.log(`${list[i].number}. ${list[i].task}`)
+    for (let i = 0; i < JSONlist.length; i++) {
+        console.log(`${JSONlist[i].number}. ${JSONlist[i].task}`)
     }
 }
 
