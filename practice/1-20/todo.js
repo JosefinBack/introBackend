@@ -25,6 +25,7 @@ export function deleteTask(number) {
         throw new Error("Pleast enter a valid task number");
     } else {
         let removedItem = tasks.splice(number - 1, 1);
+        console.log(`Task ${removedItem[0]} was removed`);
         return removedItem[0];
     }
 }
@@ -32,4 +33,22 @@ export function deleteTask(number) {
 export function clearTasks() {
     // 7. Empty the list (the tests need this)
     tasks.length = 0;
+}
+
+
+export function getTasksAsJson() {
+    // 1. Make a new array with one object per task, like { number: 1, task: 'Wash clothes' }
+    // 2. Return the array as a JSON string, indented with 2 spaces
+
+    let jsonArray = [];
+
+    for (let i = 0; i < tasks.length; i++) {
+        let obj = {
+            number: i + 1,
+            task: tasks[i]
+        }
+        jsonArray.push(obj);
+    }
+
+    return JSON.stringify(jsonArray, null, 2);
 }
