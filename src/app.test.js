@@ -32,3 +32,9 @@ test('GET /api/hello answers with JSON', async () => {
   assert.match(res.headers.get('content-type'), /application\/json/)
   assert.deepEqual(await res.json(), { message: 'Hello World' })
 })
+
+test('GET /api/hello/:name greets the name', async () => {
+  const res = await fetch(`${baseUrl}/api/hello/Ada`)
+  assert.equal(res.status, 200)
+  assert.deepEqual(await res.json(), { message: 'Hello Ada' })
+})
