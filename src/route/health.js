@@ -5,11 +5,18 @@ import express from 'express'
 import os from 'node:os'
 const router = express.Router()
 
+
+// Steg 2, 3 och 8
 router.get('/', (req, res) => {
-    let health = {
+    const health = {
         status: 'ok',
         time: new Date().toISOString(),
-        uptime: Math.round(process.uptime())
+        uptime: Math.round(process.uptime()),
+    }
+    if (req.query.details === 'true') {
+        health.node = nodeInfo()
+        health.memory = memoryInfo()
+        health.system = systemInfo()
     }
     res.json(health)
 })
@@ -20,7 +27,7 @@ function nodeInfo() {
     let obj = {
         version: process.version,
         platform: process.platform,
-        pid: process.ppid
+        pid: process.pid
     }
     return obj
 }
@@ -72,21 +79,6 @@ router.get('/system', (req, res) => {
     res.json(systemInfo())
 })
 
-
-// Del 8
-router.get('/?details=true', (req, res) => {
-    const health = {
-        status: 'ok',
-        time: new Date().toISOString(),
-        uptime: Math.round(process.uptime()),
-    }
-    if (req.query.details === 'true') {
-        health.node = nodeInfo()
-        health.memory = memoryInfo()
-        health.system = systemInfo()
-    }
-    res.json(health)
-})
 
 
 // Del 7

@@ -17,7 +17,7 @@ app.get('/', (req, res) => {
 
 app.use('/api', apiRouter)
 // app.use('/api', apiRouter) sends every request whose path starts with /api to the router, with /api taken off. /api/hello/Ada reaches the router as /hello/Ada.
-app.use('api, health', healthRouter)
+app.use('/api/health', healthRouter)
 
 
 export default app
