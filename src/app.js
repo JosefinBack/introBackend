@@ -1,6 +1,7 @@
 import express from 'express'
 import apiRouter from './route/api.js'
 import healthRouter from './route/health.js'
+import tasksRouter from './route/tasks.js'
 
 const app = express()
 
@@ -10,7 +11,6 @@ app.use((req, res, next) => {
   next()
 })
 
-
 app.get('/', (req, res) => {
   res.send('Hello World\n')
 })
@@ -18,6 +18,6 @@ app.get('/', (req, res) => {
 app.use('/api', apiRouter)
 // app.use('/api', apiRouter) sends every request whose path starts with /api to the router, with /api taken off. /api/hello/Ada reaches the router as /hello/Ada.
 app.use('/api/health', healthRouter)
-
+app.use('/api/tasks', tasksRouter)
 
 export default app

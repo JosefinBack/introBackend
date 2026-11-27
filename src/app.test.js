@@ -39,7 +39,6 @@ test('GET /api/hello/:name greets the name', async () => {
   assert.deepEqual(await res.json(), { message: 'Hello Ada' })
 })
 
-
 test('?lang=sv greets in Swedish', async () => {
   const res = await fetch(`${baseUrl}/api/hello/Ada?lang=sv`)
   assert.equal(res.status, 200)
@@ -49,7 +48,6 @@ test('?lang=sv greets in Swedish', async () => {
   // 2. Check that the status is 200
   // 3. Check that the body is { message: 'Hej Ada' }
 })
-
 
 test('an unknown language gives 400', async () => {
   const res = await fetch(`${baseUrl}/api/hello/Ada?lang=xx`)

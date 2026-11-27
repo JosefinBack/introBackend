@@ -1,10 +1,6 @@
 const tasks = []
 
 export function addTask(task) {
-  // 1. Throw an Error if task is empty
-  // 2. Add the task last in the list
-  // 3. Return the new length of the list
-
   if (!task) {
     throw new Error('Please enter a valid task.')
   }
@@ -13,14 +9,10 @@ export function addTask(task) {
 }
 
 export function getTasks() {
-  // 4. Return a copy of the list, so nobody outside can change it
   return [...tasks]
 }
 
 export function deleteTask(number) {
-  // 5. Throw an Error if number is outside 1 .. tasks.length
-  // 6. Remove the task and return it
-
   if (number < 1 || number > tasks.length) {
     throw new Error('Pleast enter a valid task number')
   } else {
@@ -31,14 +23,10 @@ export function deleteTask(number) {
 }
 
 export function clearTasks() {
-  // 7. Empty the list (the tests need this)
   tasks.length = 0
 }
 
 export function getTasksAsJson() {
-  // 1. Make a new array with one object per task, like { number: 1, task: 'Wash clothes' }
-  // 2. Return the array as a JSON string, indented with 2 spaces
-
   let jsonArray = []
 
   for (let i = 0; i < tasks.length; i++) {
@@ -50,4 +38,34 @@ export function getTasksAsJson() {
   }
 
   return JSON.stringify(jsonArray, null, 2)
+}
+
+//Uppgift 2-50-todo-api
+
+export function getTaskList() {
+  // 1. Return all tasks as an array of objects { id, task }, where id is the number of the task (1, 2, 3 ...)
+
+  let taskArray = []
+
+  for (let i = 0; i < tasks.length; i++) {
+    let obj = {
+      id: i + 1,
+      task: tasks[i],
+    }
+    taskArray.push(obj)
+  }
+  return taskArray
+}
+
+export function getTask(id) {
+  // 2. Return the task with that id as { id, task }, or undefined when there is none
+
+  let allTasks = getTaskList()
+
+  for (let task of allTasks) {
+    if (task.id === id) {
+      return task
+    }
+  }
+  return undefined
 }
