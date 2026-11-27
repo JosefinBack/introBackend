@@ -1,5 +1,10 @@
 # Week 02
 
-<!-- Your own reflection on the week, in English, about one A4 page. The points for the week are under "Weekly report"
-on the week page in Canvas, and README.md in this folder tells you how to write it. Write your text below this comment;
-pictures go in report/img/. -->
+This week I watched lectures about Node.js and databases. However, I did not spend as much time on the database lecture since I have already studied databases in a previous course. Much of the information was familiar to me, but it was still useful to refresh my memory.
+
+I have worked with routes and HTTP methods such as GET, POST and PUT before, so it was nice to work with them again. Express was interesting to learn about, especially when comparing it to how we created our server last week and seeing how much more we could do in this week's exercises. I also like the idea of separating the routes into different files, since it makes the code more organized and easier to read, but I had some problems with it at first. I have never worked like that before, so it was a challenge to keep track of which code was in which file and what needed to be imported or exported.
+
+I found the exercises quite challenging this week. Without the amount of code and examples provided in the exercises, I think I would have had a lot of difficulties completing them. For example, having most of the test code already written makes it easier to understand how the tests work. The last exercise, the to-do API, was definitely challenging, and I had some difficulties understanding it at first. I was quite confused about keeping the code from last week and continuing to build on it. Working with tests is new to me, and I easily get confused about the difference between the syntax used in the test code and the code in the routes. I used console.log() quite a lot to print the results in the terminal and see if I had written the code correctly or not. It took some time, and I made several mistakes along the way, but it was a really nice feeling when everything finally worked.
+
+My most important insight this week is probably how the different parts of a backend application work together. I am starting to understand the connection between the server, the application, the routes and the model. However, I still feel that I need to spend more time on the theory behind everything. I can follow the exercises and understand much of the code, but I am not yet confident that I could create an entire backend application from scratch without instructions. This week was more challenging than the first week, but I also feel that I have learned a lot.
+
