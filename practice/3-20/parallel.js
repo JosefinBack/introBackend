@@ -2,8 +2,8 @@ import { setTimeout as sleep } from 'node:timers/promises'
 
 /** Wait for ms milliseconds, then give the value, like a slow database. */
 async function slow(value, ms) {
-    await sleep(ms)
-    return value
+  await sleep(ms)
+  return value
 }
 
 let start = Date.now()

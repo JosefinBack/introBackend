@@ -7,8 +7,8 @@ const path = new URL('films.json', import.meta.url)
  * @returns {Promise<object[]>}
  */
 export async function getFilms() {
-    const text = await readFile(path, 'utf8')
-    return JSON.parse(text)
+  const text = await readFile(path, 'utf8')
+  return JSON.parse(text)
 }
 
 /**
@@ -17,8 +17,8 @@ export async function getFilms() {
  * @returns {Promise<object|undefined>}
  */
 export async function getFilm(id) {
-    const films = await getFilms()
-    return films.find((film) => film.id === id)
+  const films = await getFilms()
+  return films.find((film) => film.id === id)
 }
 
-getFilms();
+getFilms()
