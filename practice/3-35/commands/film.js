@@ -36,8 +36,7 @@ export class FilmCommands extends BaseCommand {
   }
 
   async search(text) {
-    const id = toId(text)
-    if (id === undefined) {
+    if (!text) {
       return this.fail('Usage: film search <text>')
     }
     const films = await searchFilms(text)

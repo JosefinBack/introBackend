@@ -40,7 +40,7 @@ export async function getDirectors() {
  */
 export async function searchFilms(text) {
   const pattern = `%${text}%`
-  const [rows] = await pool.query('SELECT title FROM film WHERE title LIKE ? ORDER BY title', [
+  const [rows] = await pool.query('SELECT id, title FROM film WHERE title LIKE ? ORDER BY title', [
     pattern,
   ])
   return rows
