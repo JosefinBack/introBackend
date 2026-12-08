@@ -1,0 +1,1 @@
+	Kommandon som används för att köra terminalprogrammet.

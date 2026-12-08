@@ -1,0 +1,7 @@
+Mappen ska innehålla dina egna moduler, exempelvis databasanslutning, databasfrågor och routes. Du väljer själv namnen på dessa filer.
+
+
+
+
+
+RADERA DENNA FIL INNAN INLÄMNING 
