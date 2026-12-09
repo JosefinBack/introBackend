@@ -11,5 +11,5 @@ app.listen(port, function (error) {
     if (error) {
         throw error;
     }
-    console.log(`Server listening on http://localhost:${port}`);
+    console.log(`Server listening on http://localhost:${port}/api`);
 });
