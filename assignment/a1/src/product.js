@@ -27,3 +27,28 @@ export async function getProductSupplier(productID) {
     return result[0][0];
 }
 
+//FILTER
+
+export async function getFilteredProducts(supplierID, maxQuantity) {
+    let sql = 'SELECT * FROM product';
+    const values = [];
+
+    if (supplierID !== undefined) {
+        sql += ' WHERE supplier_id = ?';
+        values.push(supplierID);
+    }
+
+    if (maxQuantity !== undefined) {
+
+        if (values.length > 0) {
+            sql += ' AND quantity <= ?';
+        } else {
+            sql += ' WHERE quantity <= ?';
+        }
+
+        values.push(maxQuantity);
+    }
+
+    const result = await pool.query(sql, values);
+    return result[0];
+} 
