@@ -1,10 +1,11 @@
 import { BaseCommand } from '@dbwebb/tui';
-import { getProductsWithSupplier, getProductAndSUpplier } from '../product.js';
+import { getProductsWithSupplier, getProductAndSupplier, addProduct } from '../product.js';
 
 export class ProductCommands extends BaseCommand {
 
     static descriptions = {
-        list: 'list - Show all products'
+        list: 'list - Show all products',
+        show: 'show <id> - Show  specific product'
     };
 
     async list() {
@@ -20,8 +21,12 @@ export class ProductCommands extends BaseCommand {
         return outputInTerminal;
     }
 
+
     async show(productID) {
-        const product = await getProductAndSUpplier(productID);
+
+        if (productID === undefined) {
+            return this.fail('ID missing')
+        }
 
         const ID = Number(productID);
 
@@ -29,7 +34,9 @@ export class ProductCommands extends BaseCommand {
             return this.fail('Product id is not a valid number');
         }
 
-        if (product === undefined) {
+        const product = await getProductAndSupplier(productID);
+
+        if (product === undefined || productID === '') {
             return this.fail('Product not found');
         }
 
@@ -38,5 +45,17 @@ export class ProductCommands extends BaseCommand {
         outputInTerminal += `${product.id} | ${product.name} | ${product.description} | ${product.price} | ${product.quantity} | ${product.supplier_id} | ${product.supplier_name} \n`;
 
         return outputInTerminal;
+    }
+
+    async add(name, description, price, quantity, supplier_id) {
+
+        const newProductID = await addProduct(name, description, price, quantity, supplier_id);
+
+        console.log(newProduct);
+
+        let outputInTerminal = "";
+
+        outputInTerminal = ``;
+
     }
 }

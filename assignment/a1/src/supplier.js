@@ -6,7 +6,6 @@ export async function getSuppliers() {
     return result[0];
 }
 
-
 export async function getRightSupplier(id) {
     const sql = 'SELECT * FROM supplier WHERE supplier.id = ?';
     const result = await pool.query(sql, [id]);

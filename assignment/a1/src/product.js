@@ -70,10 +70,8 @@ export async function getProductsWithSupplier() {
     return result[0];
 }
 
-// shows one product, with the name of its supplier 
-// command: product show <id>
 
-export async function getProductAndSUpplier(productID) {
+export async function getProductAndSupplier(productID) {
     const sql = `
     SELECT product.*, supplier.name AS supplier_name 
     FROM product
@@ -85,4 +83,16 @@ export async function getProductAndSUpplier(productID) {
     const result = await pool.query(sql, [productID]);
 
     return result[0][0];
+}
+
+export async function addProduct(name, description, price, quantity, supplier_id) {
+
+    const sql = `
+    INSERT INTO product (name, description, price, quantity, supplier_id) VALUES 
+    (?, ?, ?, ?, ?);
+    `;
+
+    const result = await pool.query(sql, [name, description, price, quantity, supplier_id]);
+
+    return result[0].insertId;
 }
