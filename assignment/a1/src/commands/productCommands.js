@@ -1,11 +1,13 @@
 import { BaseCommand } from '@dbwebb/tui';
 import { getProductsWithSupplier, getProductAndSupplier, addProduct } from '../product.js';
+import { getSuppliers } from '../supplier.js';
 
 export class ProductCommands extends BaseCommand {
 
     static descriptions = {
         list: 'list - Show all products',
-        show: 'show <id> - Show  specific product'
+        show: 'show <id> - Show  specific product',
+        add: 'add <name> <description> <price> <quantity> <supplier_id> - Add a new product'
     };
 
     async list() {
@@ -49,13 +51,51 @@ export class ProductCommands extends BaseCommand {
 
     async add(name, description, price, quantity, supplier_id) {
 
-        const newProductID = await addProduct(name, description, price, quantity, supplier_id);
+        const productPrice = Number(price);
+        const productQuantity = Number(quantity);
+        const supplierID = Number(supplier_id);
 
-        console.log(newProduct);
 
+        if (name === undefined || name.trim() === '') {
+            return this.fail('Argument "name" is missing');
+        }
+
+        if (description === undefined || description.trim() === '') {
+            return this.fail('Argument "description" is missing');
+        }
+
+        if (price === undefined || price.trim() === '' ||
+            !Number.isFinite(productPrice) || productPrice < 0) {
+            return this.fail('Argument "price" is missing or invalid');
+        }
+
+        if (quantity === undefined || quantity.trim() === '' ||
+            !Number.isInteger(productQuantity) || productQuantity < 0) {
+            return this.fail('Argument "quantity" is missing or invalid');
+        }
+
+        if (supplier_id === undefined || supplier_id.trim() === '' ||
+            !Number.isInteger(supplierID) || supplierID < 0) {
+            return this.fail('Argument "supplier_id" is missing or invalid');
+        }
+
+        // Check that the supplier exists in the database
+        const allSuppliers = await getSuppliers();
+
+        const matchingSupplier = allSuppliers.find(function (supplier) {
+            return supplier.id === supplierID;
+        });
+
+        if (matchingSupplier === undefined) {
+            return this.fail('Supplier does not exist');
+        }
+
+
+        const newProductID = await addProduct(name, description, productPrice, productQuantity, supplierID);
         let outputInTerminal = "";
 
-        outputInTerminal = ``;
+        outputInTerminal = `Product successfully added! ID: ${newProductID}`;
 
+        return outputInTerminal;
     }
 }
