@@ -6,7 +6,7 @@ export class ProductCommands extends BaseCommand {
 
     static descriptions = {
         list: 'list - Show all products',
-        show: 'show <id> - Show  specific product',
+        show: 'show <id> - Show a specific product',
         add: 'add <name> <description> <price> <quantity> <supplier_id> - Add a new product'
     };
 
@@ -26,7 +26,7 @@ export class ProductCommands extends BaseCommand {
 
     async show(productID) {
 
-        if (productID === undefined) {
+        if (productID === undefined || productID.trim() === '') {
             return this.fail('ID missing')
         }
 
@@ -36,9 +36,9 @@ export class ProductCommands extends BaseCommand {
             return this.fail('Product id is not a valid number');
         }
 
-        const product = await getProductAndSupplier(productID);
+        const product = await getProductAndSupplier(ID);
 
-        if (product === undefined || productID === '') {
+        if (product === undefined) {
             return this.fail('Product not found');
         }
 
