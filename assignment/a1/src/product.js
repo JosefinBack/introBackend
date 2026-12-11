@@ -20,12 +20,14 @@ export async function getProductSupplier(productID) {
     FROM product
     LEFT JOIN supplier
     ON product.supplier_id = supplier.id
-    WHERE product.id = ?`;
+    WHERE product.id = ?
+    `;
 
     const result = await pool.query(sql, [productID]);
 
     return result[0][0];
 }
+
 
 //FILTER
 
@@ -51,4 +53,36 @@ export async function getFilteredProducts(supplierID, maxQuantity) {
 
     const result = await pool.query(sql, values);
     return result[0];
-} 
+}
+
+
+// FOR productCommands.js
+
+export async function getProductsWithSupplier() {
+    const sql = `
+    SELECT product.*, supplier.name AS supplier_name
+    FROM product
+    LEFT JOIN supplier
+    ON product.supplier_id = supplier.id
+    `;
+
+    const result = await pool.query(sql);
+    return result[0];
+}
+
+// shows one product, with the name of its supplier 
+// command: product show <id>
+
+export async function getProductAndSUpplier(productID) {
+    const sql = `
+    SELECT product.*, supplier.name AS supplier_name 
+    FROM product
+    LEFT JOIN supplier
+    ON product.supplier_id = supplier.id
+    WHERE product.id = ?
+    `;
+
+    const result = await pool.query(sql, [productID]);
+
+    return result[0][0];
+}
