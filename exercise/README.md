@@ -47,3 +47,4 @@ Named after the week and in the order to do them: `1-10`, `1-20` ... is week 1. 
 Module 2 of the examination. Deadlines and hand-in are in Canvas.
 
 - [Assignment 1: products and suppliers, in the terminal and as a JSON API](assignment-1.md)
+- [Assignment 2: a spy agency, a REST API with login](assignment-2.md)
