@@ -22,7 +22,7 @@ router.get('/products', async function (req, res) {
                 !Number.isInteger(Number(supplierID)) ||
                 Number(supplierID) < 0) {
 
-                return res.status(400).json({ message: 'Invalid supplier ID' });
+                return res.status(400).json({ error: 'Invalid supplier ID' });
             }
         }
 
@@ -32,7 +32,7 @@ router.get('/products', async function (req, res) {
                 !Number.isInteger(Number(maxQuantity)) ||
                 Number(maxQuantity) < 0) {
 
-                return res.status(400).json({ message: 'Invalid maximum quantity' });
+                return res.status(400).json({ error: 'Invalid maximum quantity' });
             }
         }
 
@@ -47,7 +47,7 @@ router.get('/products', async function (req, res) {
 
     } catch (error) {
         console.error(error);
-        res.status(500).json({ message: 'Failed to retrieve products' });
+        res.status(500).json({ error: 'Failed to retrieve products' });
     }
 });
 
@@ -59,13 +59,13 @@ router.get('/products/:id', async function (req, res) {
         const id = Number(req.params.id);
 
         if (!Number.isInteger(id) || id < 0) {
-            return res.status(400).json({ message: 'Invalid product ID' });
+            return res.status(400).json({ error: 'Invalid product ID' });
         }
 
         const product = await getProduct(id);
 
         if (product === undefined) {
-            return res.status(404).json({ message: 'Product not found' });
+            return res.status(404).json({ error: 'Product not found' });
         }
 
         res.status(200).json(product);
@@ -81,13 +81,13 @@ router.get('/products/:id/supplier', async function (req, res) {
         const productID = Number(req.params.id);
 
         if (!Number.isInteger(productID) || productID < 0) {
-            return res.status(400).json({ message: 'Invalid product ID' });
+            return res.status(400).json({ error: 'Invalid product ID' });
         }
 
         const productSupplier = await getProductSupplier(productID);
 
         if (productSupplier === undefined) {
-            return res.status(404).json({ message: 'productSupplier not found' });
+            return res.status(404).json({ error: 'productSupplier not found' });
         }
 
         res.status(200).json(productSupplier);
@@ -116,13 +116,13 @@ router.get('/suppliers/:id', async function (req, res) {
         const supplierID = Number(req.params.id);
 
         if (!Number.isInteger(supplierID) || supplierID < 0) {
-            return res.status(400).json({ message: 'Invalid supplier ID' });
+            return res.status(400).json({ error: 'Invalid supplier ID' });
         }
 
         const foundSupplier = await getRightSupplier(supplierID);
 
         if (foundSupplier === undefined) {
-            return res.status(404).json({ message: 'Supplier not found' });
+            return res.status(404).json({ error: 'Supplier not found' });
         }
 
         res.status(200).json(foundSupplier);

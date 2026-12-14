@@ -1,1 +1,7 @@
-	Kommandon som används för att köra terminalprogrammet.
+product list
+product show 1
+supplier list
+product add "Book Stand" "Wooden book stand" 199 10 1
+product show 999
+product show abc
+product list
