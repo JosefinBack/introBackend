@@ -1,4 +1,5 @@
 ## Reflection
+
 My previous knowledge of databases and SQL helped me a lot during this assignment, especially when creating the tables, understanding the relationship between them and writing SQL queries. It took me several weeks to understand table relationships during my previous database course, so I am glad that I already had this knowledge.
 
 I like working with Express and routes because they make it easy to create different endpoints for the API. However, I still find it a little difficult to know which code belongs in `routes.js` and which belongs in modules such as `product.js`. The CLI was the most challenging part of the assignment. It was something completely new to me, and although I understood the purpose of it, I struggled with understanding the code and getting the syntax right.
@@ -12,9 +13,11 @@ ________________________________________________________________________________
 
 ## Database
 
-![Database relationship](database.png)
+![Database relationship](src/database.png)
+My database consists of two tables, supplier and product. Both tables have an ID as their primary key. The tables are connected through supplier_id, which is a foreign key in the product table and refers to id in the supplier table.
+This creates a one-to-many relationship, meaning that one supplier can deliver multiple products but each product belongs to one supplier.
 
-The image is located in the `src` folder.
+The image is located in the src folder.
 _____________________________________________________________________________________________________
 
 

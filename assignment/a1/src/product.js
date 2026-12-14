@@ -1,98 +1,93 @@
-import pool from './database.js';
+import pool from './database.js'
 
 export async function getProducts() {
-    const sql = 'SELECT * FROM product';
-    const result = await pool.query(sql);
-    return result[0];
+  const sql = 'SELECT * FROM product'
+  const result = await pool.query(sql)
+  return result[0]
 }
 
 export async function getProduct(id) {
-    const sql = 'SELECT * FROM product WHERE product.id = ?';
-    const result = await pool.query(sql, [id]);
+  const sql = 'SELECT * FROM product WHERE product.id = ?'
+  const result = await pool.query(sql, [id])
 
-    //returnerar objektet 
-    return result[0][0];
+  //returnerar objektet
+  return result[0][0]
 }
 
 export async function getProductSupplier(productID) {
-    const sql = `
+  const sql = `
     SELECT supplier.* 
     FROM product
     LEFT JOIN supplier
     ON product.supplier_id = supplier.id
     WHERE product.id = ?
-    `;
+    `
 
-    const result = await pool.query(sql, [productID]);
+  const result = await pool.query(sql, [productID])
 
-    return result[0][0];
+  return result[0][0]
 }
-
 
 //FILTER
 
 export async function getFilteredProducts(supplierID, maxQuantity) {
-    let sql = 'SELECT * FROM product';
-    const values = [];
+  let sql = 'SELECT * FROM product'
+  const values = []
 
-    if (supplierID !== undefined) {
-        sql += ' WHERE supplier_id = ?';
-        values.push(supplierID);
+  if (supplierID !== undefined) {
+    sql += ' WHERE supplier_id = ?'
+    values.push(supplierID)
+  }
+
+  if (maxQuantity !== undefined) {
+    if (values.length > 0) {
+      sql += ' AND quantity <= ?'
+    } else {
+      sql += ' WHERE quantity <= ?'
     }
 
-    if (maxQuantity !== undefined) {
+    values.push(maxQuantity)
+  }
 
-        if (values.length > 0) {
-            sql += ' AND quantity <= ?';
-        } else {
-            sql += ' WHERE quantity <= ?';
-        }
-
-        values.push(maxQuantity);
-    }
-
-    const result = await pool.query(sql, values);
-    return result[0];
+  const result = await pool.query(sql, values)
+  return result[0]
 }
-
 
 // FOR productCommands.js
 
 export async function getProductsWithSupplier() {
-    const sql = `
+  const sql = `
     SELECT product.*, supplier.name AS supplier_name
     FROM product
     LEFT JOIN supplier
     ON product.supplier_id = supplier.id
-    `;
+    `
 
-    const result = await pool.query(sql);
-    return result[0];
+  const result = await pool.query(sql)
+  return result[0]
 }
 
-
 export async function getProductAndSupplier(productID) {
-    const sql = `
+  const sql = `
     SELECT product.*, supplier.name AS supplier_name 
     FROM product
     LEFT JOIN supplier
     ON product.supplier_id = supplier.id
     WHERE product.id = ?
-    `;
+    `
 
-    const result = await pool.query(sql, [productID]);
+  const result = await pool.query(sql, [productID])
 
-    return result[0][0];
+  return result[0][0]
 }
 
 export async function addProduct(name, description, price, quantity, supplier_id) {
-
-    const sql = `
+  const sql = `
     INSERT INTO product (name, description, price, quantity, supplier_id) VALUES 
     (?, ?, ?, ?, ?);
-    `;
+    `
 
-    const result = await pool.query(sql, [name, description, price, quantity, supplier_id]);
+  const result = await pool.query(sql, [name, description, price, quantity, supplier_id])
 
-    return result[0].insertId;
+  return result[0].insertId
 }
