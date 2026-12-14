@@ -1,5 +1,12 @@
 # Week 04
 
-<!-- Your own reflection on the week, in English, about one A4 page. The points for the week are under "Weekly report"
-on the week page in Canvas, and README.md in this folder tells you how to write it. Write your text below this comment;
-pictures go in report/img/. -->
+This week, there were five exercises, but only one was mandatory. I decided to focus on the mandatory exercise and then spend more time working on Assignment 1. The optional exercises covered topics that I had worked with in a previous course. Although completing them would have been a good way to refresh my memory, I felt a little stressed about the assignment and decided to use my old notes whenever I needed to remind myself of something.
+
+The mandatory exercise focused on connecting Express to a database. One part of the exercise demonstrated what happens when we forget to use await when calling an asynchronous function. Without await, the route returns an empty object instead of the expected data. This happens because the function returns a promise, and the response is sent before the database has returned the result. There is no error message in this case, which makes it more difficult to find the problem.
+
+Another part of the exercise focused on error handling. We can handle different types of errors by using different status codes, for example, 500 (Internal Server Error), 400 (Bad Request) or 404 (Not Found). When creating our own error handling, we can include messages that make it easier to understand what went wrong. If the database is unavailable, the client receives a status code of 500 and a simple error message in JSON format, while the more detailed error is logged in the server's console. This allows us to investigate the problem without sharing unnecessary information with the client.
+
+Another topic this week was how to use multiple filters in an SQL query, which I also used in Assignment 1. In my function getFilteredProducts() in product.js, I can filter products by supplier ID, maximum quantity or both. Since I can only use WHERE once in my query, I use an if/else statement to determine whether to add WHERE or AND. I think of WHERE as an if-statement and AND as the && operator in JavaScript, which makes it easier for me to understand. I also use placeholders (?) and store the filter values in a separate array. This means that the values cannot change the SQL code itself.
+
+I have made good progress with Assignment 1 this week. The database, API and CLI are all working. What I have left is to test the error handling and finish the documentation. My plan is to complete these parts and then run the official tests provided to make sure that everything works as expected before submitting the assignment.
+TIL: A missing await does not necessarily result in an error message. The code can still run but return an incorrect response, which makes it important to understand how asynchronous functions and promises work.
