@@ -8,7 +8,6 @@ function toId(value) {
   return /^\d+$/.test(value) ? Number(value) : undefined
 }
 
-
 router.get('/films/:id', async (req, res) => {
   const id = toId(req.params.id)
   if (id === undefined) {
