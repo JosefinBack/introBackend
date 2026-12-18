@@ -80,8 +80,8 @@ anyone what the server runs, which helps an attacker more than it helps anyone e
    ```
 
 3. Use it first of all the middleware, before `express.json()`. Express runs the middleware in the order of the
-   `app.use()` lines, so with Helmet first every answer gets its headers, also the 400 that `express.json()` sends
-   for a body that is not JSON:
+   `app.use()` lines, so with Helmet first every answer gets its headers, also the error answer for a body that is
+   not JSON, which `express.json()` refuses before any route runs:
 
    ```js
    const app = express()
