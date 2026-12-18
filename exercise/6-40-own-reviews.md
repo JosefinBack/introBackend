@@ -342,6 +342,8 @@ Send the requests from another terminal, one at a time, with `PORT` set there:
 export PORT=3000
 ```
 
+Use the port the server says it listens on, the `PORT` in `practice/5-20/.env`.
+
 #### Log in as Anna and Ben
 
 Keep the token of each in a shell variable of its own, picked out with `sed` as in `curl.sh`:

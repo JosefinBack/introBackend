@@ -63,8 +63,8 @@ does not tell which usernames exist.
      ('ben', '$2b$10$BWx9GtdFeh.NfFb0YREDw.C6VBrJxII0nV4.q2s/kEPp0Eo7j20km');
    ```
 
-   Use your own hashes from step 1, or these: they are right too. A bcrypt hash is 60 characters, hence
-   `VARCHAR(60)`.
+   Paste the two hashes you made in 1 in place of these, or keep these: they are right too. A bcrypt hash is 60
+   characters, hence `VARCHAR(60)`.
 
 4. Load the file again:
 
@@ -325,11 +325,14 @@ Copying the token by hand works once. In `practice/5-20/curl.sh`, log in first i
    auth="Authorization: Bearer $TOKEN"
    ```
 
-2. Add `-H "$auth"` to every request that writes, such as:
+2. Add `-H "$auth"` to every request that writes: the POST, the PUT, the DELETE and the PATCH, for example:
 
    ```bash
    curl -s -X DELETE -H "$auth" "$url/films/7"
    ```
+
+   Also the two that send a wrong input, the DELETE of `abc` and the POST without a title. Without the token they
+   stop at the login with 401, and never get to show their 400.
 
 3. Last in the file, add a request without the token, which gives 401:
 

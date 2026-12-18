@@ -40,6 +40,9 @@ npm install bcrypt
 
 It goes into `dependencies` in `package.json`, as `express` and `mysql2` did.
 
+npm may warn that `bcrypt` "has install scripts not yet covered by allowScripts". It is only a notice: the install
+worked if the tests in step 2 pass. Leave it, you do not need to approve anything.
+
 ## 2. What bcrypt does, as tests
 
 Create `practice/6-10/bcrypt.test.js`. The tests do not test your code; they show how `bcrypt` behaves, and you can

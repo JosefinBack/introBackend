@@ -48,6 +48,8 @@ In another terminal, set `PORT`:
 export PORT=3000
 ```
 
+Use the port the server says it listens on, the `PORT` in `practice/5-20/.env`.
+
 #### The headers without Helmet
 
 `-i` shows the headers of the answer before its body:
