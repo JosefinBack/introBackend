@@ -23,3 +23,7 @@ echo
 echo '--- DELETE film 7---'
 curl -s -i  -X DELETE "$url/films/7"
 echo
+
+echo '--- GET deleted film ---'
+curl -s -i "$url/films/7"
+echo
