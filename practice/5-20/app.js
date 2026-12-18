@@ -4,6 +4,12 @@ import api from './src/api.js'
 const app = express()
 const port = process.env.PORT ?? 3000
 
+// Read a JSON body into req.body
+app.use(express.json())
+app.use((req, res, next) => {
+  console.log(req.method, req.url, req.body ?? '')
+  next()
+})
 app.use('/api', api)
 
 // Every other path: 404 with an error as JSON

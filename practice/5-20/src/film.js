@@ -58,3 +58,24 @@ export async function addFilm({ title, year, rating, director_id }) {
   )
   return result.insertId
 }
+
+/**
+ * Replace every field of a film, and give the number of rows it found: 0 when there is no film with that id.
+ * @param {number} id
+ * @param {object} film with title, year, rating and director_id
+ * @returns {Promise<number>}
+ */
+export async function updateFilm(id, { title, year, rating, director_id }) {
+  const [result] = await pool.query(
+    'UPDATE film SET title = ?, year = ?, rating = ?, director_id = ? WHERE id = ?',
+    [title, year, rating, director_id, id]
+  )
+  return result.affectedRows
+}
+
+export async function deleteFilm(id) {
+  const sql = 'DELETE FROM film WHERE id = ?'
+  const [result] = await pool.query(sql, [id])
+
+  return result.affectedRows
+}
