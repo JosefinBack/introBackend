@@ -1,5 +1,3 @@
 # Week 06
 
-<!-- Your own reflection on the week, in English, about one A4 page. The points for the week are under "Weekly report"
-on the week page in Canvas, and README.md in this folder tells you how to write it. Write your text below this comment;
-pictures go in report/img/. -->
+My original plan was to complete the optional exercises for VG this week. Unfortunately, due to ongoing physical health issues, I have fallen behind in my studies and have not had enough time to work through the material. I have therefore decided to prioritize the mandatory parts of the course and focus on Assignment 2. As a result, I have not completed any of the exercises for week 6.
